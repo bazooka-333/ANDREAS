@@ -1,0 +1,40 @@
+ANDREAS — Y2K-styled AI with Docker (GitHub-ready)
+==================================================
+
+This project contains a simple Node.js + Express backend that proxies to an AI provider (OpenAI by default)
+and a Y2K-styled frontend. It's Docker-ready for easy deployment from mobile devices.
+
+Important notes before deploying from your iPhone:
+- You must set the OPENAI_API_KEY in your hosting provider's environment variables (do NOT put it in client-side code).
+- The server enforces HTTPS redirect when ENFORCE_HTTPS=true (recommended). Most hosts terminate TLS at the load balancer — that is compatible.
+- Conversation export endpoint (/api/export) returns the session's messages stored in memory. Storage is non-persistent (server restart clears it).
+- For production, consider adding persistent storage (S3, database) and stronger auth if you plan to make this public.
+
+Quick steps to get live from iPhone:
+1. Create a new repository on github.com via Safari and upload this project's files (Upload ZIP or use Working Copy app).
+2. On Railway/Render/Heroku: create a new project -> connect to GitHub repo -> set environment variables:
+   - OPENAI_API_KEY = your_api_key_here
+   - AI_PROVIDER = openai
+   - AI_MODEL = gpt-4o-mini (or any model you prefer)
+   - ENFORCE_HTTPS = true
+3. Deploy. The service will build the Docker image and expose a URL (https).
+4. Open the URL in Safari on your iPhone and chat. Click "Export JSON" to download conversation (server or local).
+
+Files included:
+- server.js
+- package.json
+- Dockerfile
+- docker-compose.yml
+- public/index.html, public/styles.css, public/app.js
+- .env.example
+
+Security & cost controls:
+- Rate-limiting is enabled via express-rate-limit.
+- Prompt length caps prevent accidental huge requests.
+- Do NOT expose your OPENAI_API_KEY publicly.
+
+If you want, I can now:
+- Create the ZIP for you to download and upload to GitHub from your iPhone.
+- Or push directly to a GitHub repo if you give me a repository URL and a PAT (I do not have access to push).
+
+Which do you want?
